@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Party Fever 38°</title>
+    <meta name="description" content="Secure checkout for Party Fever 38° event tickets. Get your tickets now for the hottest student parties in Madrid.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'bebas': ['Bebas Neue', 'sans-serif'],
+                        'montserrat': ['Montserrat', 'sans-serif']
+                    },
+                    colors: {
+                        'fire-orange': '#FF6600',
+                        'fire-red': '#FF3300',
+                        'neon-red': '#FF1A1A',
+                        'deep-black': '#000000',
+                        'dark-charcoal': '#1A1A1A',
+                        'warm-gray': '#333333'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background: #000000;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .fire-glow {
+            box-shadow: 0 0 20px rgba(255, 102, 0, 0.8);
+            transition: all 0.3s ease;
+        }
+        
+        .fire-glow:hover {
+            box-shadow: 0 0 30px rgba(255, 102, 0, 1);
+            transform: translateY(-2px);
+        }
+        
+        .text-fire {
+            background: linear-gradient(45deg, #FF6600, #FF3300);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: firePulse 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes firePulse {
+            0% { filter: brightness(1); }
+            100% { filter: brightness(1.2); }
+        }
+        
+        .temperature-gauge {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .temperature-gauge::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle, rgba(255, 102, 0, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: temperaturePulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes temperaturePulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .checkout-bg {
+            background: linear-gradient(135deg, #000000 0%, #1A1A1A 50%, #000000 100%);
+            position: relative;
+        }
+        
+        .checkout-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 102, 0, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .ticket-option {
+            border: 2px solid #333333;
+            background: linear-gradient(135deg, #1A1A1A 0%, #333333 100%);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .ticket-option:hover {
+            border-color: #FF6600;
+            box-shadow: 0 10px 30px rgba(255, 102, 0, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .ticket-option.selected {
+            border-color: #FF6600;
+            background: linear-gradient(135deg, #FF6600 0%, #FF3300 100%);
+        }
+        
+        .ticket-option.selected h3,
+        .ticket-option.selected p,
+        .ticket-option.selected .price {
+            color: #FFFFFF;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            background: #1A1A1A;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .quantity-btn {
+            background: #FF6600;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .quantity-btn:hover {
+            background: #FF3300;
+        }
+        
+        .quantity-btn:disabled {
+            background: #666666;
+            cursor: not-allowed;
+        }
+        
+        .quantity-display {
+            width: 60px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .form-input {
+            background: #1A1A1A;
+            border: 2px solid #333333;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #FF6600;
+            box-shadow: 0 0 10px rgba(255, 102, 0, 0.3);
+        }
+        
+        .form-input.error {
+            border-color: #FF1A1A;
+            box-shadow: 0 0 10px rgba(255, 26, 26, 0.3);
+        }
+        
+        .payment-method {
+            border: 2px solid #333333;
+            background: #1A1A1A;
+            padding: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-method:hover {
+            border-color: #FF6600;
+        }
+        
+        .payment-method.selected {
+            border-color: #FF6600;
+            background: rgba(255, 102, 0, 0.1);
+        }
+        
+        .success-animation {
+            animation: successPulse 0.6s ease-out;
+        }
+        
+        @keyframes successPulse {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .loading {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 102, 0, 0.4), transparent);
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .error-message {
+            color: #FF1A1A;
+            font-size: 14px;
+            margin-top: 5px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .error-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .total-price {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #FF6600, #FF3300);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        @media (max-width: 768px) {
+            .total-price {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="checkout-bg min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="temperature-gauge">
+                    <h1 class="text-2xl font-bebas text-fire">PARTY FEVER <span class="text-3xl">38°</span></h1>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="text-white hover:text-fire-orange transition-colors flex items-center">
+                        ← Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Checkout Content -->
+    <main class="pt-24 pb-12">
+        <div class="container mx-auto px-6">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-6xl font-bebas text-white mb-4">SECURE CHECKOUT</h2>
+                <p class="text-white font-montserrat text-lg">Complete your ticket purchase for the hottest party in Madrid</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                <!-- Ticket Selection (Left Column) -->
+                <div class="lg:col-span-2">
+                    <div class="bg-dark-charcoal rounded-2xl p-6 md:p-8 border border-warm-gray">
+                        <h3 class="text-2xl font-bebas text-fire-orange mb-6">SELECT YOUR TICKETS</h3>
+                        
+                        <!-- Ticket Options -->
+                        <div class="space-y-4 mb-8">
+                            <div class="ticket-option rounded-xl p-6" data-ticket-type="early-bird" data-price="15" data-max="10">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h4 class="text-white font-bebas text-xl mb-1">EARLY BIRD</h4>
+                                        <p class="text-warm-gray text-sm">Limited time offer - Save €5!</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-2xl font-bold text-fire-orange price">€15</p>
+                                        <p class="text-warm-gray text-xs">per ticket</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-white font-montserrat text-sm">Quantity:</span>
+                                    <div class="quantity-selector">
+                                        <button class="quantity-btn" onclick="changeQuantity('early-bird', -1)">−</button>
+                                        <div class="quantity-display" id="quantity-early-bird">0</div>
+                                        <button class="quantity-btn" onclick="changeQuantity('early-bird', 1)">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="ticket-option rounded-xl p-6" data-ticket-type="general" data-price="20" data-max="10">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h4 class="text-white font-bebas text-xl mb-1">GENERAL ADMISSION</h4>
+                                        <p class="text-warm-gray text-sm">Most popular choice</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-2xl font-bold text-fire-orange price">€20</p>
+                                        <p class="text-warm-gray text-xs">per ticket</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-white font-montserrat text-sm">Quantity:</span>
+                                    <div class="quantity-selector">
+                                        <button class="quantity-btn" onclick="changeQuantity('general', -1)">−</button>
+                                        <div class="quantity-display" id="quantity-general">0</div>
+                                        <button class="quantity-btn" onclick="changeQuantity('general', 1)">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="ticket-option rounded-xl p-6" data-ticket-type="vip" data-price="35" data-max="5">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h4 class="text-white font-bebas text-xl mb-1">VIP EXPERIENCE</h4>
+                                        <p class="text-warm-gray text-sm">Premium access & benefits</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-2xl font-bold text-fire-orange price">€35</p>
+                                        <p class="text-warm-gray text-xs">per ticket</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-white font-montserrat text-sm">Quantity:</span>
+                                    <div class="quantity-selector">
+                                        <button class="quantity-btn" onclick="changeQuantity('vip', -1)">−</button>
+                                        <div class="quantity-display" id="quantity-vip">0</div>
+                                        <button class="quantity-btn" onclick="changeQuantity('vip', 1)">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Event Details -->
+                        <div class="bg-black rounded-xl p-6 mb-6">
+                            <h4 class="text-fire-orange font-bebas text-lg mb-4">EVENT DETAILS</h4>
+                            <div class="space-y-2 text-white font-montserrat text-sm">
+                                <div class="flex items-center">
+                                    <span class="text-fire-orange mr-3">🎉</span>
+                                    <span>Party Fever: Neon Night</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="text-fire-orange mr-3">📅</span>
+                                    <span>October 25, 2025</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="text-fire-orange mr-3">🕘</span>
+                                    <span>11:00 PM - 6:00 AM</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="text-fire-orange mr-3">📍</span>
+                                    <span>OpuxVIP Club - Getafe, Madrid</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary & Checkout (Right Column) -->
+                <div class="lg:col-span-1">
+                    <div class="sticky top-32">
+                        <!-- Order Summary -->
+                        <div class="bg-dark-charcoal rounded-2xl p-6 border border-warm-gray mb-6">
+                            <h3 class="text-xl font-bebas text-fire-orange mb-4">ORDER SUMMARY</h3>
+                            
+                            <div id="orderItems" class="space-y-3 mb-4">
+                                <div class="text-warm-gray font-montserrat text-sm text-center py-4">
+                                    Select tickets to see summary
+                                </div>
+                            </div>
+                            
+                            <div class="border-t border-warm-gray pt-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-white font-montserrat">Subtotal:</span>
+                                    <span class="text-white font-montserrat" id="subtotal">€0</span>
+                                </div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-white font-montserrat">Service Fee:</span>
+                                    <span class="text-white font-montserrat" id="serviceFee">€0</span>
+                                </div>
+                                <div class="flex justify-between items-center text-lg font-bold">
+                                    <span class="text-fire-orange font-bebas">TOTAL:</span>
+                                    <span class="total-price" id="totalPrice">€0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Checkout Form -->
+                        <div class="bg-dark-charcoal rounded-2xl p-6 border border-warm-gray">
+                            <h3 class="text-xl font-bebas text-fire-orange mb-6">CHECKOUT</h3>
+                            
+                            <form id="checkoutForm" class="space-y-4">
+                                <!-- Personal Information -->
+                                <div>
+                                    <label class="block text-white font-montserrat text-sm mb-2">Full Name *</label>
+                                    <input type="text" id="fullName" class="form-input" placeholder="Enter your full name" required>
+                                    <div class="error-message" id="fullNameError"></div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-white font-montserrat text-sm mb-2">Email Address *</label>
+                                    <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+                                    <div class="error-message" id="emailError"></div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-white font-montserrat text-sm mb-2">Phone Number</label>
+                                    <input type="tel" id="phone" class="form-input" placeholder="Enter your phone number">
+                                </div>
+                                
+                                <!-- Payment Method -->
+                                <div>
+                                    <label class="block text-white font-montserrat text-sm mb-3">Payment Method *</label>
+                                    <div class="space-y-3">
+                                        <div class="payment-method" data-payment="card">
+                                            <div class="flex items-center">
+                                                <input type="radio" name="paymentMethod" value="card" class="mr-3" checked>
+                                                <span class="text-white font-montserrat">💳 Credit/Debit Card</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="payment-method" data-payment="paypal">
+                                            <div class="flex items-center">
+                                                <input type="radio" name="paymentMethod" value="paypal" class="mr-3">
+                                                <span class="text-white font-montserrat">🅿️ PayPal</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="payment-method" data-payment="bizum">
+                                            <div class="flex items-center">
+                                                <input type="radio" name="paymentMethod" value="bizum" class="mr-3">
+                                                <span class="text-white font-montserrat">📱 Bizum</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Card Details (shown when card is selected) -->
+                                <div id="cardDetails" class="space-y-4">
+                                    <div>
+                                        <label class="block text-white font-montserrat text-sm mb-2">Card Number *</label>
+                                        <input type="text" id="cardNumber" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19">
+                                        <div class="error-message" id="cardNumberError"></div>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-white font-montserrat text-sm mb-2">Expiry Date *</label>
+                                            <input type="text" id="expiryDate" class="form-input" placeholder="MM/YY" maxlength="5">
+                                            <div class="error-message" id="expiryDateError"></div>
+                                        </div>
+                                        <div>
+                                            <label class="block text-white font-montserrat text-sm mb-2">CVV *</label>
+                                            <input type="text" id="cvv" class="form-input" placeholder="123" maxlength="4">
+                                            <div class="error-message" id="cvvError"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-white font-montserrat text-sm mb-2">Cardholder Name *</label>
+                                        <input type="text" id="cardholderName" class="form-input" placeholder="Name on card">
+                                        <div class="error-message" id="cardholderNameError"></div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Terms and Conditions -->
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="terms" class="mt-1 mr-3" required>
+                                    <label for="terms" class="text-white font-montserrat text-sm">
+                                        I agree to the <a href="#" class="text-fire-orange hover:underline">Terms & Conditions</a> 
+                                        and <a href="#" class="text-fire-orange hover:underline">Privacy Policy</a>
+                                    </label>
+                                </div>
+                                
+                                <!-- Buy Now Button -->
+                                <button type="submit" id="buyNowBtn" class="fire-glow w-full bg-fire-orange text-white py-4 rounded-lg font-montserrat font-bold text-lg hover:bg-fire-red transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                    🔥 BUY NOW
+                                </button>
+                                
+                                <p class="text-warm-gray font-montserrat text-xs text-center">
+                                    🔒 Your payment information is secure and encrypted
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden items-center justify-center">
+        <div class="bg-dark-charcoal rounded-2xl p-8 max-w-md mx-4 text-center success-animation">
+            <div class="text-6xl mb-4">🎉</div>
+            <h3 class="text-2xl font-bebas text-fire-orange mb-4">PURCHASE CONFIRMED!</h3>
+            <p class="text-white font-montserrat mb-6">
+                Your tickets have been successfully purchased! Check your email for confirmation and ticket details.
+            </p>
+            <div class="bg-black rounded-xl p-4 mb-6">
+                <p class="text-fire-orange font-montserrat font-bold">Confirmation #PF38-<span id="confirmationNumber"></span></p>
+            </div>
+            <div class="space-y-3">
+                <button onclick="closeSuccessModal()" class="fire-glow w-full bg-fire-orange text-white py-3 rounded-lg font-montserrat font-bold hover:bg-fire-red transition-all">
+                    CONTINUE PARTYING
+                </button>
+                <button onclick="downloadTickets()" class="w-full border-2 border-fire-orange text-fire-orange py-3 rounded-lg font-montserrat font-bold hover:bg-fire-orange hover:text-white transition-all">
+                    DOWNLOAD TICKETS
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-warm-gray">
+        <div class="container mx-auto px-6 text-center">
+            <div class="temperature-gauge mb-4">
+                <h3 class="text-xl font-bebas text-fire">PARTY FEVER <span class="text-2xl">38°</span></h3>
+            </div>
+            <p class="text-warm-gray font-montserrat text-sm">
+                © 2025 Party Fever Madrid - The hottest student parties in Madrid
+            </p>
+        </div>
+    </footer>
+
+    <script src="checkout.js"></script>
+</body>
+</html>

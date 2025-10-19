@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Party Fever 38° - Hottest Student Parties in Madrid</title>
+    <meta name="description" content="The hottest student parties in Madrid. Join 300+ international students for unforgettable nights at the best clubs in the city.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
+    <link href="https://unpkg.com/splitting@1.0.6/dist/splitting.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'bebas': ['Bebas Neue', 'sans-serif'],
+                        'montserrat': ['Montserrat', 'sans-serif']
+                    },
+                    colors: {
+                        'fire-orange': '#FF6600',
+                        'fire-red': '#FF3300',
+                        'neon-red': '#FF1A1A',
+                        'deep-black': '#000000',
+                        'dark-charcoal': '#1A1A1A',
+                        'warm-gray': '#333333'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Styles */
+        body {
+            background: #000000;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .fire-glow {
+            box-shadow: 0 0 20px rgba(255, 102, 0, 0.8);
+            transition: all 0.3s ease;
+        }
+        
+        .fire-glow:hover {
+            box-shadow: 0 0 30px rgba(255, 102, 0, 1);
+            transform: translateY(-2px);
+        }
+        
+        .text-fire {
+            background: linear-gradient(45deg, #FF6600, #FF3300);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: firePulse 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes firePulse {
+            0% { filter: brightness(1); }
+            100% { filter: brightness(1.2); }
+        }
+        
+        .temperature-gauge {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .temperature-gauge::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle, rgba(255, 102, 0, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: temperaturePulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes temperaturePulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .hero-bg {
+            background: url('resources/Background_web.png') center/cover;
+            position: relative;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(0,0,0,0.7) 0%, rgba(255,102,0,0.1) 50%, rgba(0,0,0,0.8) 100%);
+        }
+        
+        .gallery-item {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 102, 0, 0.3);
+        }
+        
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 0%, rgba(255, 102, 0, 0.1) 50%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+        
+        .ticket-card {
+            border: 2px solid transparent;
+            background: linear-gradient(135deg, #1A1A1A 0%, #333333 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .ticket-card:hover {
+            border-color: #FF6600;
+            box-shadow: 0 10px 30px rgba(255, 102, 0, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #333333;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-toggle {
+            background: #FF1A1A;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-toggle.active {
+            background: #FF6600;
+            transform: rotate(45deg);
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #1A1A1A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: #FF6600;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 102, 0, 0.4);
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .fire-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #FF6600;
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="temperature-gauge">
+                    <h1 class="text-2xl font-bebas text-fire">PARTY FEVER <span class="text-3xl">38°</span></h1>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-white hover:text-fire-orange transition-colors">Home</a>
+                    <a href="#events" class="text-white hover:text-fire-orange transition-colors">Events</a>
+                    <a href="#gallery" class="text-white hover:text-fire-orange transition-colors">Gallery</a>
+                    <a href="#tickets" class="text-white hover:text-fire-orange transition-colors">Tickets</a>
+                    <a href="#contact" class="text-white hover:text-fire-orange transition-colors">Contact</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-white" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-full h-screen bg-black nav-blur md:hidden">
+            <div class="flex flex-col items-center justify-center h-full space-y-8">
+                <a href="#home" class="text-2xl text-white hover:text-fire-orange transition-colors" onclick="toggleMobileMenu()">Home</a>
+                <a href="#events" class="text-2xl text-white hover:text-fire-orange transition-colors" onclick="toggleMobileMenu()">Events</a>
+                <a href="#gallery" class="text-2xl text-white hover:text-fire-orange transition-colors" onclick="toggleMobileMenu()">Gallery</a>
+                <a href="#tickets" class="text-2xl text-white hover:text-fire-orange transition-colors" onclick="toggleMobileMenu()">Tickets</a>
+                <a href="#contact" class="text-2xl text-white hover:text-fire-orange transition-colors" onclick="toggleMobileMenu()">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative">
+        <div class="fire-particles" id="fireParticles"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="temperature-gauge mb-8">
+                <h1 style="text-align:center;" class="text-6xl md:text-8xl font-bebas text-white mb-4" data-splitting>
+                    PARTY FEVER 38°</span>
+                </h1>
+            </div>
+            
+            <div class="mb-8">
+                <p class="text-xl md:text-2xl text-white font-montserrat" id="heroTagline"></p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="checkout.html" class="fire-glow bg-fire-orange text-white px-8 py-4 rounded-lg font-montserrat font-bold text-lg hover:bg-fire-red transition-all inline-block">
+                    BUY TICKET
+                </a>
+				 <button class="fire-glow bg-fire-orange text-white px-8 py-4 rounded-lg font-montserrat font-bold text-lg hover:bg-fire-red transition-all inline-block">
+                    JOIN THE FEVER
+                </button>
+                <button class="fire-glow bg-fire-orange text-white px-8 py-4 rounded-lg font-montserrat font-bold text-lg hover:bg-fire-red transition-all inline-block">
+                    NEXT EVENT <span class="ml-2">→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Event Section -->
+    <section id="events" class="py-20 scroll-reveal">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-6xl font-bebas text-fire text-center mb-16">UPCOMING EVENT</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-dark-charcoal rounded-2xl p-8 md:p-12 border border-warm-gray">
+                    <div class="text-center mb-8">
+                        <h3 class="text-3xl md:text-4xl font-bebas text-white mb-4">Party Fever: Neon Night</h3>
+                        <div class="flex flex-col md:flex-row justify-center items-center gap-6 text-white font-montserrat">
+                            <div class="flex items-center">
+                                <span class="text-fire-orange mr-2">📅</span>
+                                <span>October 25, 2025</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-fire-orange mr-2">🕘</span>
+                                <span>11:00 PM - 6:00 AM</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-fire-orange mr-2">📍</span>
+                                <span>OpuxVIP Club - Getafe</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-white text-center text-lg mb-8 font-montserrat">
+                        Join 300+ students from all over the world for the biggest student night in Madrid. 
+                        Experience the hottest beats, the coolest crowd, and memories that will last forever.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="ticket-card rounded-xl p-6 text-center">
+                            <h4 class="text-fire-orange font-bebas text-2xl mb-2">EARLY BIRD</h4>
+                            <p class="text-white text-3xl font-bold mb-2">€15</p>
+                            <p class="text-warm-gray text-sm">Limited time offer</p>
+                        </div>
+                        <div class="ticket-card rounded-xl p-6 text-center">
+                            <h4 class="text-fire-orange font-bebas text-2xl mb-2">GENERAL</h4>
+                            <p class="text-white text-3xl font-bold mb-2">€20</p>
+                            <p class="text-warm-gray text-sm">Regular admission</p>
+                        </div>
+                        <div class="ticket-card rounded-xl p-6 text-center">
+                            <h4 class="text-fire-orange font-bebas text-2xl mb-2">VIP</h4>
+                            <p class="text-white text-3xl font-bold mb-2">€35</p>
+                            <p class="text-warm-gray text-sm">Premium experience</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <a href="checkout.html" class="fire-glow bg-fire-orange text-white px-12 py-4 rounded-lg font-montserrat font-bold text-xl hover:bg-fire-red transition-all">
+                            BUY TICKETS NOW
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 scroll-reveal">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-6xl font-bebas text-fire text-center mb-16">GALLERY / VIBE</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
+                <div class="gallery-item rounded-xl overflow-hidden cursor-pointer" onclick="openLightbox(0)">
+                    <img src="resources/gallery-1.png" alt="Nightclub dance floor" class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity">
+                        <p class="absolute bottom-4 left-4 text-white font-montserrat text-sm">Good music</p>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden cursor-pointer" onclick="openLightbox(1)">
+                    <img src="resources/gallery-2.png" alt="Madrid students dancing" class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity">
+                        <p class="absolute bottom-4 left-4 text-white font-montserrat text-sm">Great people</p>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden cursor-pointer" onclick="openLightbox(2)">
+                    <img src="resources/gallery-11.png" alt="Students party celebration" class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity">
+                        <p class="absolute bottom-4 left-4 text-white font-montserrat text-sm">Unforgettable nights</p>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden cursor-pointer" onclick="openLightbox(3)">
+                    <img src="resources/gallery-12.png" alt="Neon nightclub interior" class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity">
+                        <p class="absolute bottom-4 left-4 text-white font-montserrat text-sm">Neon vibes</p>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden cursor-pointer" onclick="openLightbox(4)">
+                    <img src="resources/gallery-12.png" alt="DJ performing" class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity">
+                        <p class="absolute bottom-4 left-4 text-white font-montserrat text-sm">Top DJs</p>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden cursor-pointer" onclick="openLightbox(5)">
+                    <img src="resources/gallery-13.png" alt="Electronic music crowd" class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity">
+                        <p class="absolute bottom-4 left-4 text-white font-montserrat text-sm">Pure energy</p>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden cursor-pointer" onclick="openLightbox(6)">
+                    <img src="resources/gallery-14.png" alt="Colorful lights club" class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity">
+                        <p class="absolute bottom-4 left-4 text-white font-montserrat text-sm">Light show</p>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden cursor-pointer" onclick="openLightbox(7)">
+                    <img src="resources/gallery-15.png" alt="Young people dancing" class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity">
+                        <p class="absolute bottom-4 left-4 text-white font-montserrat text-sm">Dance floor</p>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden cursor-pointer" onclick="openLightbox(8)">
+                    <img src="resources/gallery-16.png" alt="Students dancing" class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity">
+                        <p class="absolute bottom-4 left-4 text-white font-montserrat text-sm">Student life</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <p class="text-white font-montserrat text-lg italic">Good music. Great people. Unforgettable nights.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 scroll-reveal">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-6xl font-bebas text-fire text-center mb-16">WHO WE ARE</h2>
+            
+            <div class="max-w-4xl mx-auto text-center">
+                <p class="text-white text-xl font-montserrat mb-12 leading-relaxed">
+                    Party Fever is an international student event brand created in Madrid. 
+                    We connect students from all over the world through music, fun, and unforgettable nights.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="w-20 h-20 mx-auto mb-6 bg-fire-orange rounded-full flex items-center justify-center text-3xl">
+                            🌍
+                        </div>
+                        <h3 class="text-fire-orange font-bebas text-2xl mb-4">INTERNATIONAL CROWD</h3>
+                        <p class="text-white font-montserrat">Students from 50+ countries</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 mx-auto mb-6 bg-fire-orange rounded-full flex items-center justify-center text-3xl">
+                            🎵
+                        </div>
+                        <h3 class="text-fire-orange font-bebas text-2xl mb-4">TOP DJS</h3>
+                        <p class="text-white font-montserrat">Best electronic music artists</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 mx-auto mb-6 bg-fire-orange rounded-full flex items-center justify-center text-3xl">
+                            🏢
+                        </div>
+                        <h3 class="text-fire-orange font-bebas text-2xl mb-4">BEST CLUBS</h3>
+                        <p class="text-white font-montserrat">Premium venues in Madrid</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tickets Section -->
+    <section id="tickets" class="py-20 scroll-reveal">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-6xl font-bebas text-fire text-center mb-16">GET YOUR TICKETS</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="ticket-card rounded-2xl p-8 text-center">
+                    <div class="mb-6">
+                        <h3 class="text-fire-orange font-bebas text-3xl mb-2">EARLY BIRD</h3>
+                        <p class="text-white text-5xl font-bold mb-4">€15</p>
+                        <p class="text-warm-gray">Save €5 - Limited Time!</p>
+                    </div>
+                    <ul class="text-white font-montserrat space-y-2 mb-8">
+                        <li>✓ Full event access</li>
+                        <li>✓ Welcome drink included</li>
+                        <li>✓ Student discount</li>
+                        <li>✓ Digital ticket</li>
+                    </ul>
+                    <a href="checkout.html" class="fire-glow bg-fire-orange text-white px-8 py-3 rounded-lg font-montserrat font-bold hover:bg-fire-red transition-all w-full inline-block">
+                        SELECT TICKET
+                    </a>
+                </div>
+                
+                <div class="ticket-card rounded-2xl p-8 text-center border-2 border-fire-orange">
+                    <div class="mb-6">
+                        <h3 class="text-fire-orange font-bebas text-3xl mb-2">GENERAL</h3>
+                        <p class="text-white text-5xl font-bold mb-4">€20</p>
+                        <p class="text-warm-gray">Most Popular</p>
+                    </div>
+                    <ul class="text-white font-montserrat space-y-2 mb-8">
+                        <li>✓ Full event access</li>
+                        <li>✓ Welcome drink included</li>
+                        <li>✓ Coat check service</li>
+                        <li>✓ Digital ticket</li>
+                    </ul>
+                    <a href="checkout.html" class="fire-glow bg-fire-orange text-white px-8 py-3 rounded-lg font-montserrat font-bold hover:bg-fire-red transition-all w-full inline-block">
+                        SELECT TICKET
+                    </a>
+                </div>
+                
+                <div class="ticket-card rounded-2xl p-8 text-center">
+                    <div class="mb-6">
+                        <h3 class="text-fire-orange font-bebas text-3xl mb-2">VIP</h3>
+                        <p class="text-white text-5xl font-bold mb-4">€35</p>
+                        <p class="text-warm-gray">Premium Experience</p>
+                    </div>
+                    <ul class="text-white font-montserrat space-y-2 mb-8">
+                        <li>✓ VIP area access</li>
+                        <li>✓ Premium drinks package</li>
+                        <li>✓ Exclusive meet & greet</li>
+                        <li>✓ Fast track entry</li>
+                    </ul>
+                    <a href="checkout.html" class="fire-glow bg-fire-orange text-white px-8 py-3 rounded-lg font-montserrat font-bold hover:bg-fire-red transition-all w-full inline-block">
+                        SELECT TICKET
+                    </a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-white font-montserrat mb-4">Payment Methods:</p>
+                <div class="flex justify-center space-x-6">
+                    <span class="text-fire-orange font-montserrat font-bold">💳 Stripe</span>
+                    <span class="text-fire-orange font-montserrat font-bold">🅿️ PayPal</span>
+                    <span class="text-fire-orange font-montserrat font-bold">📱 Bizum</span>
+                </div>
+                <p class="text-warm-gray text-sm mt-4">Full refund available up to 24 hours before event</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 scroll-reveal">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-6xl font-bebas text-fire text-center mb-16">FAQ</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="space-y-4">
+                    <div class="faq-item">
+                        <button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFAQ(0)">
+                            <span class="text-white font-montserrat text-lg">Do I need my ID?</span>
+                            <div class="faq-toggle" id="faq-toggle-0">+</div>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6">
+                            <p class="text-warm-gray font-montserrat">Yes, you must bring a valid ID or passport. This is required for entry and age verification.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFAQ(1)">
+                            <span class="text-white font-montserrat text-lg">Can I buy tickets at the door?</span>
+                            <div class="faq-toggle" id="faq-toggle-1">+</div>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6">
+                            <p class="text-warm-gray font-montserrat">Tickets at the door are subject to availability and cost €5 more. We strongly recommend buying online in advance.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFAQ(2)">
+                            <span class="text-white font-montserrat text-lg">Is there a dress code?</span>
+                            <div class="faq-toggle" id="faq-toggle-2">+</div>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6">
+                            <p class="text-warm-gray font-montserrat">Smart casual is recommended. No sportswear, flip-flops, or overly casual attire. Express yourself!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFAQ(3)">
+                            <span class="text-white font-montserrat text-lg">What's the minimum age?</span>
+                            <div class="faq-toggle" id="faq-toggle-3">+</div>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6">
+                            <p class="text-warm-gray font-montserrat">The minimum age is 18. You must be 18+ to attend our events and purchase alcohol.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="py-20 scroll-reveal">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-6xl font-bebas text-fire mb-8">JOIN THE COMMUNITY</h2>
+            <p class="text-white text-xl font-montserrat mb-12">
+                Don't miss our next event — follow us on Instagram <span class="text-fire-orange">@partyfever.madrid</span>
+            </p>
+            
+            <div class="flex justify-center space-x-8 mb-12">
+                <a href="#" class="social-icon">
+                    <span class="text-2xl">📷</span>
+                </a>
+                <a href="#" class="social-icon">
+                    <span class="text-2xl">🎵</span>
+                </a>
+                <a href="#" class="social-icon">
+                    <span class="text-2xl">💬</span>
+                </a>
+                <a href="#" class="social-icon">
+                    <span class="text-2xl">✈️</span>
+                </a>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <h3 class="text-2xl font-bebas text-fire-orange mb-6">STAY UPDATED</h3>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <input type="email" placeholder="Enter your email" class="flex-1 px-4 py-3 bg-dark-charcoal text-white rounded-lg border border-warm-gray focus:border-fire-orange outline-none">
+                    <button class="fire-glow bg-fire-orange text-white px-8 py-3 rounded-lg font-montserrat font-bold hover:bg-fire-red transition-all">
+                        SUBSCRIBE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 scroll-reveal">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-6xl font-bebas text-fire text-center mb-16">CONTACT & COLLABORATE</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-bebas text-fire-orange mb-6">GET IN TOUCH</h3>
+                        <form class="space-y-6">
+                            <div>
+                                <input type="text" placeholder="Your Name" class="w-full px-4 py-3 bg-dark-charcoal text-white rounded-lg border border-warm-gray focus:border-fire-orange outline-none">
+                            </div>
+                            <div>
+                                <input type="email" placeholder="Your Email" class="w-full px-4 py-3 bg-dark-charcoal text-white rounded-lg border border-warm-gray focus:border-fire-orange outline-none">
+                            </div>
+                            <div>
+                                <textarea placeholder="Your Message" rows="4" class="w-full px-4 py-3 bg-dark-charcoal text-white rounded-lg border border-warm-gray focus:border-fire-orange outline-none resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="fire-glow bg-fire-orange text-white px-8 py-3 rounded-lg font-montserrat font-bold hover:bg-fire-red transition-all w-full">
+                                SEND MESSAGE
+                            </button>
+                        </form>
+                        
+                        <div class="mt-8">
+                            <p class="text-white font-montserrat mb-2">Email us directly:</p>
+                            <a href="mailto:contact@partyfevermadrid.com" class="text-fire-orange font-montserrat font-bold hover:underline">
+                                contact@partyfevermadrid.com
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="border-2 border-fire-red rounded-2xl p-8">
+                            <h3 class="text-2xl font-bebas text-fire-red mb-6">WANT TO COLLABORATE?</h3>
+                            <p class="text-white font-montserrat mb-6">
+                                We're always looking for passionate students to join our team! 
+                                Become a Party Fever ambassador at your university and get exclusive perks.
+                            </p>
+                            <ul class="text-white font-montserrat space-y-2 mb-6">
+                                <li>✓ Free event tickets</li>
+                                <li>✓ Commission on sales</li>
+                                <li>✓ VIP treatment</li>
+                                <li>✓ Networking opportunities</li>
+                            </ul>
+                            <button class="fire-glow bg-fire-red text-white px-8 py-3 rounded-lg font-montserrat font-bold hover:bg-neon-red transition-all w-full">
+                                BECOME AN AMBASSADOR
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-warm-gray">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="temperature-gauge mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bebas text-fire">PARTY FEVER <span class="text-3xl">38°</span></h3>
+                </div>
+                
+                <div class="flex space-x-8 mb-6 md:mb-0">
+                    <a href="#home" class="text-white hover:text-fire-orange transition-colors">Home</a>
+                    <a href="#events" class="text-white hover:text-fire-orange transition-colors">Events</a>
+                    <a href="#gallery" class="text-white hover:text-fire-orange transition-colors">Gallery</a>
+                    <a href="#tickets" class="text-white hover:text-fire-orange transition-colors">Tickets</a>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-warm-gray font-montserrat text-sm">© 2025 Party Fever Madrid</p>
+                    <p class="text-warm-gray font-montserrat text-sm">The hottest student parties in Madrid</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden items-center justify-center">
+        <div class="relative max-w-4xl max-h-full p-4">
+            <button class="absolute top-4 right-4 text-white text-3xl z-10" onclick="closeLightbox()">&times;</button>
+            <img id="lightboxImage" src="" alt="" class="max-w-full max-h-full object-contain">
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-fire-orange rounded-full flex items-center justify-center text-white opacity-0 transition-all duration-300 z-40">
+        ↑
+    </button>
+
+    <script src="main.js"></script>
+</body>
+</html>
